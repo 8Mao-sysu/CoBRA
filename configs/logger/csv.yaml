@@ -1,0 +1,28 @@
+# @package _global_
+#
+# Lightning's built-in CSVLogger writes every metric passed to `self.log_dict`
+# (i.e. all entries in `model.metrics.*`) to a single `metrics.csv` file.
+# Use scripts/plot_metrics.py to turn that file into per-metric plots.
+#
+# We deliberately reuse `${paths.output_dir}` (the per-run directory Hydra
+# already created) for both the CSVLogger save_dir and Hydra's job log file.
+# Re-deriving paths from `${now:...}` is unsafe under DDP because each rank
+# re-evaluates the interpolation and ends up with a slightly different
+# timestamp, which then points at a directory only rank 0 created.
+
+logger:
+  csv:
+    _target_: lightning.pytorch.loggers.CSVLogger
+    save_dir: "${paths.output_dir}"
+    name: "csv"
+    version: ""
+    prefix: ""
+    flush_logs_every_n_steps: 100
+
+hydra:
+  job_logging:
+    handlers:
+      file:
+        class: logging.FileHandler
+        filename: ${paths.output_dir}/run.log
+        formatter: simple

@@ -1,0 +1,26 @@
+# https://hydra.cc/docs/configure_hydra/intro/
+
+# enable color logging
+defaults:
+  - override hydra_logging: colorlog
+  - override job_logging: colorlog
+
+## NOTE: uncomment below for default logging
+# output directory, generated dynamically on each run.
+# The trailing _pid${pid:} (resolver registered in run.py) makes the dir unique
+# per process, so two trainings launched in the same second do not share an
+# output_dir and clobber each other's checkpoints / metrics / logs.
+run:
+  dir: ${paths.log_dir}/${mode}/runs/${now:%Y-%m-%d}_${now:%H-%M-%S}_pid${pid:}
+sweep:
+  dir: ${paths.log_dir}/${mode}/multiruns/${now:%Y-%m-%d}_${now:%H-%M-%S}_pid${pid:}
+  subdir: ${hydra.job.num}
+
+job_logging:
+    handlers:
+      file:
+        class: logging.FileHandler
+        # Per-run log file (inside the unique output_dir) instead of a single
+        # shared logs/run.log, so concurrent runs don't interleave their logs.
+        filename: ${paths.output_dir}/run.log
+        formatter: simple

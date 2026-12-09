@@ -1,0 +1,44 @@
+# Publish synthetic instances, reference solutions and pretrained policies.
+/data/*
+!/data/random/
+!/data/stability/
+/data/random/**
+!/data/random/**/
+!/data/random/**/*.npz
+/data/stability/**
+!/data/stability/**/
+!/data/stability/**/*.npz
+/pretrained/**
+!/pretrained/*/
+!/pretrained/*/*.pth
+
+# Local copies of third-party tools
+/LKH
+/LKH.exe
+
+# Run outputs
+/logs/
+/results/
+/outputs/
+*.log
+q_term_stats/
+
+# Local editor / tooling settings
+/.claude/
+/.vscode/
+/.idea/
+/.local/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Office temporary files
+~$*

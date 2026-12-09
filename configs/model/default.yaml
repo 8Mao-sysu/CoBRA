@@ -1,0 +1,4 @@
+_target_: cobra.models.model.CoBRAModel
+
+policy:
+  _target_: cobra.models.policy.TSPTWPolicy

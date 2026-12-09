@@ -1,0 +1,35 @@
+# @package _global_
+#
+# Combine SwanLab (for live cloud monitoring) and Lightning's CSVLogger
+# (for local, plottable metrics files). Both loggers see every call to
+# `self.log_dict`, so the metrics stay in sync across the two backends.
+#
+# Paths point at `${paths.output_dir}` (the per-run dir Hydra already created)
+# rather than re-interpolating `${now:...}`. Re-deriving timestamps is unsafe
+# under DDP — each rank re-evaluates the interpolation a few seconds apart and
+# the file handler then targets a directory only rank 0 created.
+
+logger:
+  swanlab:
+    _target_: swanlab.integration.pytorch_lightning.SwanLabLogger
+    project: "CoBRA"
+    experiment_name: null # will be set from command line
+    mode: null
+    tags: []
+    save_dir: "${paths.log_dir}"
+    logdir: "${paths.output_dir}/swanlog"
+  csv:
+    _target_: lightning.pytorch.loggers.CSVLogger
+    save_dir: "${paths.output_dir}"
+    name: "csv"
+    version: ""
+    prefix: ""
+    flush_logs_every_n_steps: 100
+
+hydra:
+  job_logging:
+    handlers:
+      file:
+        class: logging.FileHandler
+        filename: ${paths.output_dir}/run.log
+        formatter: simple
