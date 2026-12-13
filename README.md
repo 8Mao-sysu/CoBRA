@@ -91,7 +91,7 @@ Every knob of the method is exposed in the experiment configs:
 
 The ablations are configured as follows: `model.enable_group_weighting: false` is *w/o group*,
 `model.leader_top_k: 0` (equivalently `model.leader_beta: 0`) is *w/o elite*, and
-`env.use_cbj: false` is *w/o CBJ* (it falls back to chronological backtracking);
+`env.use_cbj: false` falls back to chronological backtracking;
 `+env.disable_backtracking=true` disables the search entirely. `model.leader_mode: topk_random`
 replaces one elite member by a uniformly drawn feasible rollout, and `model.leader_schedule`
 anneals `beta` from 0 to `model.leader_beta` instead of keeping it constant.
